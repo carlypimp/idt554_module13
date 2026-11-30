@@ -14,7 +14,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="idt554_module13.css">
+
     <script type="module"
         src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
     </script>
@@ -32,6 +34,7 @@
     <main>
 
         <model-viewer
+            id="colosseum-model"
             src="colosseum-today.glb"
             alt="Interactive 3D model of the Colosseum in Rome"
             camera-controls
@@ -40,20 +43,42 @@
             exposure="1">
         </model-viewer>
 
-      <p class="model-credit">
-    3D model courtesy of
-    <a href="https://www.colosseum.how/3d-model" target="_blank" rel="noopener noreferrer">
-        Colosseum.how
-    </a>
-</p>
-<p class="original-project">
-    <a href="https://people.sunypoly.edu/~pimpinc/IDT554/idt554_module6/idt554_module6.html"
-       target="_blank"
-       rel="noopener noreferrer">
-        View the original Module 6 project
-    </a>
-</p>
+        <p class="model-credit">
+            Model courtesy of
+            <a href="https://www.colosseum.how/3d-model"
+               target="_blank"
+               rel="noopener noreferrer">
+                Colosseum.how
+            </a>
+        </p>
+
+        <p class="original-project">
+            <a href="https://people.sunypoly.edu/~pimpinc/IDT554/idt554_module6/idt554_module6.html"
+               target="_blank"
+               rel="noopener noreferrer">
+                View the original Module 6 project
+            </a>
+        </p>
+
     </main>
 
+    <script>
+        const model = document.getElementById("colosseum-model");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+        function updateMotion() {
+            if (reducedMotion.matches) {
+                model.removeAttribute("auto-rotate");
+            } else {
+                model.setAttribute("auto-rotate", "");
+            }
+        }
+
+        updateMotion();
+
+        reducedMotion.addEventListener("change", updateMotion);
+    </script>
+
 </body>
+
 </html>
