@@ -42,11 +42,13 @@ p {
 model-viewer {
     display: block;
     width: 100%;
+    max-width: 1100px;
     height: 750px;
     margin: 2rem auto 0;
     background-color: transparent;
 }
 
+/* Model credit */
 .model-credit {
     font-family: "Instrument Sans", sans-serif;
     font-size: 0.75rem;
@@ -67,6 +69,25 @@ model-viewer {
     color: #163a70;
 }
 
+/* Original project link */
+.original-project {
+    text-align: center;
+    margin: 1.5rem 0 0;
+    font-size: 0.85rem;
+}
+
+.original-project a {
+    color: #163a70;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.original-project a:hover {
+    color: #2d69ff;
+}
+
+/* Tablet */
 @media (max-width: 768px) {
     body {
         padding: 2rem;
@@ -85,6 +106,7 @@ model-viewer {
     }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
     body {
         padding: 1.25rem;
@@ -104,5 +126,9 @@ model-viewer {
 
     .model-credit {
         font-size: 0.7rem;
+    }
+
+    .original-project {
+        font-size: 0.75rem;
     }
 }
