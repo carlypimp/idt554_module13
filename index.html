@@ -38,10 +38,15 @@
             src="colosseum-today.glb"
             alt="Interactive 3D model of the Colosseum in Rome"
             camera-controls
-            auto-rotate
             shadow-intensity="1"
             exposure="1">
         </model-viewer>
+
+        <div class="model-controls">
+            <button id="animation-button" type="button">
+                Start animation
+            </button>
+        </div>
 
         <p class="model-credit">
             Model courtesy of
@@ -64,19 +69,56 @@
 
     <script>
         const model = document.getElementById("colosseum-model");
+        const animationButton = document.getElementById("animation-button");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-        function updateMotion() {
+        let animationOn = false;
+
+        function updateAnimationButton() {
             if (reducedMotion.matches) {
                 model.removeAttribute("auto-rotate");
+                animationButton.disabled = true;
+                animationButton.textContent = "Animation disabled";
+                animationButton.setAttribute("aria-label", "Animation disabled because reduced motion is enabled");
+                animationOn = false;
             } else {
-                model.setAttribute("auto-rotate", "");
+                animationButton.disabled = false;
+
+                if (animationOn) {
+                    animationButton.textContent = "Stop animation";
+                    animationButton.setAttribute("aria-label", "Stop model animation");
+                } else {
+                    animationButton.textContent = "Start animation";
+                    animationButton.setAttribute("aria-label", "Start model animation");
+                }
             }
         }
 
-        updateMotion();
+        animationButton.addEventListener("click", function () {
+            if (reducedMotion.matches) {
+                return;
+            }
 
-        reducedMotion.addEventListener("change", updateMotion);
+            animationOn = !animationOn;
+
+            if (animationOn) {
+                model.setAttribute("auto-rotate", "");
+            } else {
+                model.removeAttribute("auto-rotate");
+            }
+
+            updateAnimationButton();
+        });
+
+        updateAnimationButton();
+
+        reducedMotion.addEventListener("change", function () {
+            if (reducedMotion.matches) {
+                animationOn = false;
+            }
+
+            updateAnimationButton();
+        });
     </script>
 
 </body>
