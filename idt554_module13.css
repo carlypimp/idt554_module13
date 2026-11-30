@@ -38,32 +38,35 @@ p {
     margin-bottom: 0;
 }
 
+/* 3D model */
 model-viewer {
     display: block;
     width: 100%;
-    height: 600px;
+    height: 750px;
     margin: 2rem auto 0;
-    background-color: #E8E1D5;
+    background-color: transparent;
 }
 
 .model-credit {
     font-family: "Instrument Sans", sans-serif;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     color: #666666;
     text-align: center;
     line-height: 1.5;
-    margin-top: 1rem;
+    margin: 0.75rem 0 0;
 }
 
 .model-credit a {
-    color: #163a70;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
 }
 
 .model-credit a:hover {
-    color: #2d69ff;
+    color: #163a70;
 }
 
-/* Tablet */
 @media (max-width: 768px) {
     body {
         padding: 2rem;
@@ -78,7 +81,7 @@ model-viewer {
     }
 
     model-viewer {
-        height: 500px;
+        height: 550px;
     }
 }
 
@@ -96,6 +99,10 @@ model-viewer {
     }
 
     model-viewer {
-        height: 375px;
+        height: 425px;
+    }
+
+    .model-credit {
+        font-size: 0.7rem;
     }
 }
