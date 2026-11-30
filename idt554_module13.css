@@ -38,7 +38,6 @@ p {
     margin-bottom: 0;
 }
 
-/* 3D model */
 model-viewer {
     display: block;
     width: 100%;
@@ -48,11 +47,9 @@ model-viewer {
     background-color: transparent;
 }
 
-/* Model credit */
 .model-credit {
     font-family: "Instrument Sans", sans-serif;
     font-size: 0.75rem;
-    color: #666666;
     text-align: center;
     line-height: 1.5;
     margin: 0.75rem 0 0;
@@ -60,16 +57,14 @@ model-viewer {
 
 .model-credit a {
     color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 2px;
+    text-decoration: none;
 }
 
 .model-credit a:hover {
     color: #163a70;
+    text-decoration: none;
 }
 
-/* Original project link */
 .original-project {
     text-align: center;
     margin: 1.5rem 0 0;
@@ -78,16 +73,14 @@ model-viewer {
 
 .original-project a {
     color: #163a70;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-decoration: none;
 }
 
 .original-project a:hover {
     color: #2d69ff;
+    text-decoration: none;
 }
 
-/* Tablet */
 @media (max-width: 768px) {
     body {
         padding: 2rem;
@@ -106,7 +99,6 @@ model-viewer {
     }
 }
 
-/* Mobile */
 @media (max-width: 480px) {
     body {
         padding: 1.25rem;
