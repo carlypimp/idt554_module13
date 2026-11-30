@@ -11,11 +11,11 @@ body {
 h1 {
     color: #163a70;
     text-align: center;
-    margin: 0 0 1rem;
+    margin: 0 0 0.75rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.6rem;
 }
 
 .main-title {
@@ -42,9 +42,43 @@ model-viewer {
     display: block;
     width: 100%;
     max-width: 1100px;
-    height: 620px;
-    margin: 1rem auto 0;
+    height: clamp(350px, 58vw, 620px);
+    margin: 0 auto;
     background-color: transparent;
+}
+
+.model-controls {
+    text-align: center;
+    margin: 0.5rem auto 0;
+}
+
+.model-controls button {
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #163a70;
+    background-color: transparent;
+    border: 2px solid #163a70;
+    border-radius: 12px;
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+}
+
+.model-controls button:hover {
+    color: #F2ECE1;
+    background-color: #163a70;
+}
+
+.model-controls button:focus-visible {
+    outline: 3px solid #2d69ff;
+    outline-offset: 3px;
+}
+
+.model-controls button:disabled {
+    color: #666666;
+    border-color: #999999;
+    cursor: not-allowed;
+    opacity: 0.7;
 }
 
 .model-credit,
@@ -57,13 +91,13 @@ model-viewer {
 .model-credit {
     font-size: 0.9rem;
     color: #555555;
-    margin: 0.5rem 0 0;
+    margin: 0.6rem 0 0;
 }
 
 .original-project {
     font-size: 0.9rem;
     color: #555555;
-    margin: 0.75rem 0 0;
+    margin: 0.6rem 0 0;
 }
 
 .model-credit a,
@@ -80,7 +114,11 @@ model-viewer {
 
 @media (max-width: 768px) {
     body {
-        padding: 2rem;
+        padding: 2rem 1.5rem;
+    }
+
+    h1 {
+        margin-bottom: 0.5rem;
     }
 
     .main-title {
@@ -92,27 +130,38 @@ model-viewer {
     }
 
     model-viewer {
-        height: 500px;
-        margin-top: 1rem;
+        height: clamp(320px, 65vw, 450px);
     }
 }
 
 @media (max-width: 480px) {
     body {
-        padding: 1.25rem;
+        padding: 1.25rem 1rem;
+    }
+
+    h1 {
+        gap: 0.5rem;
     }
 
     .main-title {
-        font-size: 2rem;
+        font-size: 1.9rem;
     }
 
     .subtitle {
-        font-size: 1.05rem;
+        font-size: 1rem;
     }
 
     model-viewer {
-        height: 375px;
-        margin-top: 0.75rem;
+        height: 300px;
+    }
+
+    .model-controls {
+        margin-top: 0.4rem;
+    }
+
+    .model-controls button {
+        font-size: 0.85rem;
+        padding: 0.45rem 0.8rem;
     }
 
     .model-credit,
