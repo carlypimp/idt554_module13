@@ -6,73 +6,56 @@
 body {
     background-color: #F2ECE1;
     font-family: "Instrument Sans", sans-serif;
-    font-size: 1.05rem;
+    font-size: 1rem;
     line-height: 1.6;
     color: #292929;
     margin: 0;
     padding: 3rem;
 }
 
-.page-header {
-    width: 100%;
-    max-width: 1350px;
-    margin: 0 auto 2rem;
-    text-align: left;
-}
-
-h1 {
-    color: #163a70;
-    font-family: "Instrument Serif", serif;
-    font-size: 2.75rem;
-    font-weight: 500;
-    line-height: 1.1;
-    margin: 0;
-    text-align: left;
-}
-
-h1 span {
-    display: block;
-    font-size: 1.35rem;
-    margin-top: 0.5rem;
-    color: #292929;
-}
-
-.intro {
-    max-width: 850px;
-    color: #292929;
-    font-size: 1rem;
-    line-height: 1.6;
-    margin: 1rem 0 0;
-}
-
 .model-layout {
     width: 100%;
-    max-width: 1350px;
+    max-width: 1400px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: minmax(240px, 0.32fr) minmax(0, 1fr);
+    grid-template-columns: minmax(280px, 0.36fr) minmax(0, 1fr);
     grid-template-areas: "information model";
-    gap: 3rem;
+    column-gap: 3.5rem;
     align-items: center;
 }
 
 .information-panel {
     grid-area: information;
     min-width: 0;
-    padding: 1rem 0;
 }
 
-.model-panel {
-    grid-area: model;
-    width: 100%;
-    min-width: 0;
+.page-heading {
+    text-align: left;
+    margin-bottom: 1.25rem;
 }
 
-model-viewer {
-    display: block;
-    width: 100%;
-    height: 460px;
-    background-color: transparent;
+h1 {
+    font-family: "Instrument Serif", serif;
+    font-weight: 500;
+    font-size: 2.8rem;
+    line-height: 1.05;
+    color: #163a70;
+    margin: 0;
+}
+
+.subtitle {
+    font-family: "Instrument Serif", serif;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    color: #292929;
+    margin: 0.5rem 0 0;
+}
+
+.introduction {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #292929;
+    margin: 0 0 1.75rem;
 }
 
 .motion-settings {
@@ -81,13 +64,6 @@ model-viewer {
     border: 1px solid #b7aa96;
     border-radius: 10px;
     background-color: rgba(255, 255, 255, 0.2);
-}
-
-.settings-heading {
-    color: #292929;
-    font-size: 1rem;
-    font-weight: 600;
-    margin: 0 0 1rem;
 }
 
 .switch-row {
@@ -157,6 +133,19 @@ model-viewer {
     margin: 1rem 0 0;
 }
 
+.model-panel {
+    grid-area: model;
+    width: 100%;
+    min-width: 0;
+}
+
+model-viewer {
+    display: block;
+    width: 100%;
+    height: 500px;
+    background-color: transparent;
+}
+
 .model-credits {
     margin-top: 0.5rem;
 }
@@ -171,11 +160,11 @@ model-viewer {
 }
 
 .model-credit {
-    margin: 0.75rem 0 0;
+    margin: 0.5rem 0 0;
 }
 
 .original-project {
-    margin: 0.5rem 0 0;
+    margin: 0.4rem 0 0;
 }
 
 .model-credit a,
@@ -195,66 +184,58 @@ model-viewer {
         padding: 2rem 1.5rem;
     }
 
-    .page-header {
-        margin-bottom: 1.5rem;
-    }
-
-    h1 {
-        font-size: 2.35rem;
-    }
-
-    h1 span {
-        font-size: 1.2rem;
-    }
-
     .model-layout {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             "information"
             "model";
-        gap: 1.5rem;
+        row-gap: 1.75rem;
     }
 
-    .information-panel {
-        padding: 0;
+    .page-heading {
+        margin-bottom: 1rem;
+    }
+
+    h1 {
+        font-size: 2.4rem;
+    }
+
+    .subtitle {
+        font-size: 1.25rem;
+    }
+
+    .introduction {
+        margin-bottom: 1.25rem;
     }
 
     model-viewer {
-        height: 400px;
-    }
-
-    .model-credits {
-        margin-top: 0.5rem;
+        height: 420px;
     }
 }
 
 @media (max-width: 480px) {
     body {
-        padding: 1.25rem 1rem;
+        padding: 1.5rem 1rem;
     }
 
     h1 {
-        font-size: 1.9rem;
+        font-size: 2rem;
     }
 
-    h1 span {
-        font-size: 1.05rem;
+    .subtitle {
+        font-size: 1.1rem;
     }
 
-    .intro {
-        font-size: 0.92rem;
-    }
-
-    model-viewer {
-        height: 320px;
+    .introduction {
+        font-size: 0.95rem;
     }
 
     .motion-settings {
         padding: 1rem;
     }
 
-    .accessibility-note {
-        font-size: 0.82rem;
+    model-viewer {
+        height: 330px;
     }
 
     .model-credit,
