@@ -1,3 +1,4 @@
+
 * {
     box-sizing: border-box;
 }
@@ -12,29 +13,36 @@ body {
     padding: 3rem;
 }
 
+.page-header {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto 2rem;
+    text-align: left;
+}
+
 h1 {
     color: #163a70;
-    text-align: center;
-    margin: 0 0 2.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.main-title {
     font-family: "Instrument Serif", serif;
-    font-weight: 500;
     font-size: 2.75rem;
-    line-height: 1;
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0;
+    text-align: left;
 }
 
-.subtitle {
-    font-family: "Instrument Serif", serif;
-    font-weight: 500;
+h1 span {
+    display: block;
     font-size: 1.35rem;
-    line-height: 1.2;
+    margin-top: 0.5rem;
     color: #292929;
+}
+
+.intro {
+    max-width: 850px;
+    color: #292929;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 1rem 0 0;
 }
 
 .model-layout {
@@ -73,6 +81,13 @@ model-viewer {
     border: 1px solid #b7aa96;
     border-radius: 10px;
     background-color: rgba(255, 255, 255, 0.2);
+}
+
+.settings-heading {
+    color: #292929;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
 }
 
 .switch-row {
@@ -180,46 +195,36 @@ model-viewer {
         padding: 2rem 1.5rem;
     }
 
-    h1 {
+    .page-header {
         margin-bottom: 1.5rem;
-        gap: 0.6rem;
     }
 
-    .main-title {
+    h1 {
         font-size: 2.35rem;
     }
 
-    .subtitle {
+    h1 span {
         font-size: 1.2rem;
     }
 
     .model-layout {
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
-            "model"
-            "information";
+            "information"
+            "model";
         gap: 1.5rem;
-    }
-
-    model-viewer {
-        height: 400px;
     }
 
     .information-panel {
         padding: 0;
     }
 
-    .motion-settings {
-        margin: 0;
+    model-viewer {
+        height: 400px;
     }
 
     .model-credits {
         margin-top: 0.5rem;
-    }
-
-    .model-credit,
-    .original-project {
-        text-align: left;
     }
 }
 
@@ -229,16 +234,15 @@ model-viewer {
     }
 
     h1 {
-        gap: 0.5rem;
-        margin-bottom: 1rem;
-    }
-
-    .main-title {
         font-size: 1.9rem;
     }
 
-    .subtitle {
+    h1 span {
         font-size: 1.05rem;
+    }
+
+    .intro {
+        font-size: 0.92rem;
     }
 
     model-viewer {
