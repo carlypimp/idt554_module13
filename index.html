@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -30,56 +29,23 @@
 
     <main class="model-layout">
 
-        <section class="information-panel" aria-label="Model information and settings">
+        <section class="information-panel" aria-label="Animation settings">
 
-            <h2>Explore the Colosseum</h2>
+            <div class="motion-settings">
+                <div class="switch-row">
+                    <label for="motion-switch" id="motion-label">Animation off</label>
 
-            <p>
-                Interact with the 3D model to explore the Colosseum from different angles. 
-                Click and drag to rotate your view, or use the scroll gesture to zoom.
-            </p>
-
-            <fieldset class="motion-settings">
-                <legend>Automatic model rotation</legend>
-
-                <p class="motion-description">
-                    Choose whether you want the model to rotate automatically.
-                    Motion is off by default.
-                </p>
-
-                <div class="motion-options">
-                    <label>
-                        <input type="radio" name="motion" value="off" checked>
-                        Off
-                    </label>
-
-                    <label>
-                        <input type="radio" name="motion" value="on" id="motion-on">
-                        On
-                    </label>
+                    <input
+                        type="checkbox"
+                        id="motion-switch"
+                        role="switch"
+                        aria-checked="false">
                 </div>
 
                 <p class="accessibility-note" id="motion-note">
-                    <strong>Accessibility note:</strong> Automatic motion is optional.
-                    If Reduce Motion is enabled in your device settings, automatic
-                    rotation will remain off.
+                    Animation is optional. It stays off by default. If Reduce Motion is enabled in your device settings, animation will remain off.
                 </p>
-            </fieldset>
-
-            <p class="model-credit">
-                3D model courtesy of
-                <a href="https://www.colosseum.how/3d-model"
-                   target="_blank"
-                   rel="noopener noreferrer">Colosseum.how</a>
-            </p>
-
-            <p class="original-project">
-                <a href="https://people.sunypoly.edu/~pimpinc/IDT554/idt554_module6/idt554_module6.html"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    View the original Module 6 project
-                </a>
-            </p>
+            </div>
 
         </section>
 
@@ -91,8 +57,27 @@
                 alt="Interactive 3D model of the Colosseum in Rome"
                 camera-controls
                 shadow-intensity="1"
-                exposure="1">
+                exposure="1"
+                auto-rotate-delay="0"
+                rotation-per-second="20deg">
             </model-viewer>
+
+            <div class="model-credits">
+                <p class="model-credit">
+                    3D model courtesy of
+                    <a href="https://www.colosseum.how/3d-model"
+                       target="_blank"
+                       rel="noopener noreferrer">Colosseum.how</a>
+                </p>
+
+                <p class="original-project">
+                    <a href="https://people.sunypoly.edu/~pimpinc/IDT554/idt554_module6/idt554_module6.html"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        View the original Module 6 project
+                    </a>
+                </p>
+            </div>
 
         </section>
 
@@ -100,39 +85,42 @@
 
     <script>
         const model = document.getElementById("colosseum-model");
-        const motionOptions = document.querySelectorAll('input[name="motion"]');
-        const motionOn = document.getElementById("motion-on");
+        const motionSwitch = document.getElementById("motion-switch");
+        const motionLabel = document.getElementById("motion-label");
         const motionNote = document.getElementById("motion-note");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
         function updateMotionSetting() {
             if (reducedMotion.matches) {
+                motionSwitch.checked = false;
+                motionSwitch.disabled = true;
                 model.removeAttribute("auto-rotate");
-                document.querySelector('input[name="motion"][value="off"]').checked = true;
-                motionOn.disabled = true;
+
+                motionLabel.textContent = "Animation off";
+                motionSwitch.setAttribute("aria-checked", "false");
 
                 motionNote.textContent =
-                    "Accessibility setting active: Reduce Motion is enabled on your device. Automatic model rotation is turned off and cannot be enabled here.";
-            } else {
-                motionOn.disabled = false;
-
-                const selectedMotion = document.querySelector('input[name="motion"]:checked').value;
-
-                if (selectedMotion === "on") {
-                    model.setAttribute("auto-rotate", "");
-                } else {
-                    model.removeAttribute("auto-rotate");
-                }
-
-                motionNote.innerHTML =
-                    "<strong>Accessibility note:</strong> Automatic motion is optional. If Reduce Motion is enabled in your device settings, automatic rotation will remain off.";
+                    "Animation is disabled because Reduce Motion is enabled in your device settings.";
+                return;
             }
+
+            motionSwitch.disabled = false;
+
+            if (motionSwitch.checked) {
+                model.setAttribute("auto-rotate", "");
+                motionLabel.textContent = "Animation on";
+                motionSwitch.setAttribute("aria-checked", "true");
+            } else {
+                model.removeAttribute("auto-rotate");
+                motionLabel.textContent = "Animation off";
+                motionSwitch.setAttribute("aria-checked", "false");
+            }
+
+            motionNote.textContent =
+                "Animation is optional and stays off by default. If Reduce Motion is enabled in your device settings, animation will remain off.";
         }
 
-        motionOptions.forEach(option => {
-            option.addEventListener("change", updateMotionSetting);
-        });
-
+        motionSwitch.addEventListener("change", updateMotionSetting);
         reducedMotion.addEventListener("change", updateMotionSetting);
 
         updateMotionSetting();
